@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TalkBox</title>
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TalkBox">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>TalkBox</h1>
+  <button id="voiceBtn" class="chip" aria-label="Voice and settings">
+    <span id="voiceName">Voice</span> <span aria-hidden="true">⚙︎</span>
+  </button>
+</header>
+
+<main>
+  <div id="banner" class="banner" hidden></div>
+
+  <textarea id="text" rows="3" placeholder="Type here, then tap SPEAK" autocomplete="off" autocapitalize="sentences" spellcheck="true"></textarea>
+
+  <button id="speakBtn" class="speak">SPEAK</button>
+
+  <div class="row">
+    <button id="againBtn">Say again</button>
+    <button id="stopBtn">Stop</button>
+    <button id="clearBtn">Clear</button>
+    <button id="saveBtn">Save phrase</button>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tabPhrases" aria-selected="true">Quick phrases</button>
+    <button role="tab" id="tabHistory" aria-selected="false">Said today</button>
+  </nav>
+
+  <section id="phrasesPane">
+    <div id="phrases" class="phrases"></div>
+    <div class="pane-foot">
+      <button id="editPhrasesBtn" class="link">Edit phrases</button>
+    </div>
+  </section>
+
+  <section id="historyPane" hidden>
+    <ul id="history" class="history"></ul>
+    <p id="historyEmpty" class="muted">Nothing said yet today.</p>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite">Ready</p>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" class="sheet">
+    <div class="sheet-head">
+      <h2>Voice &amp; settings</h2>
+      <button class="chip" value="close">Done</button>
+    </div>
+
+    <h3>Voice</h3>
+    <div id="voiceList" class="voice-list"></div>
+    <button type="button" id="testBtn">Test voice</button>
+
+    <h3>Speed <span id="speedLabel">100%</span></h3>
+    <input type="range" id="speed" min="50" max="150" step="5" value="100">
+
+    <h3>Text size</h3>
+    <div class="row">
+      <button type="button" id="smallerBtn">A−</button>
+      <button type="button" id="biggerBtn">A+</button>
+    </div>
+
+    <label class="check"><input type="checkbox" id="clearAfter"> Clear text after speaking</label>
+
+    <h3>Add his own voice</h3>
+    <p class="muted">Pick the two files of a Piper voice (the <b>.onnx</b> and the <b>.onnx.json</b>) from Files or Downloads. It is saved on this phone and shows up in the voice list.</p>
+    <input type="file" id="voiceFiles" multiple hidden>
+    <button type="button" id="addVoiceBtn">Add a voice from files…</button>
+
+    <h3>Install</h3>
+    <p id="installTip" class="muted"></p>
+
+    <p class="muted small">TalkBox phone v<span id="ver"></span>. Speech is made on this phone by Piper (MIT licence). Nothing you type leaves the phone.</p>
+  </form>
+</dialog>
+
+<audio id="player" playsinline preload="auto"></audio>
+<script src="app.js"></script>
+</body>
+</html>
