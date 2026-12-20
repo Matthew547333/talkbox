@@ -1,6 +1,6 @@
 // TalkBox for phones. Type, tap SPEAK, the phone talks. Works offline once installed.
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 const DEFAULT_PHRASES = [
   'Yes', 'No', 'Thank you', 'Please', 'I need help', 'I am thirsty', 'I am hungry',
@@ -80,6 +80,15 @@ function renderPhrases() {
     box.append(b);
   });
   $('editPhrasesBtn').textContent = state.editing ? 'Done editing' : 'Edit phrases';
+}
+
+// ---------- speed ----------
+function setSpeed(v) {
+  v = Math.round(Number(v));
+  if (!Number.isFinite(v)) v = state.speed;
+  v = Math.max(50, Math.min(150, v));
+  state.speed = v; store.set('speed', v);
+  $('speed').value = v; $('speedNum').value = v;
 }
 
 // ---------- text size ----------
@@ -391,7 +400,7 @@ function openSettings() {
 function init() {
   $('ver').textContent = VERSION;
   applyFs();
-  $('speed').value = state.speed; $('speedLabel').textContent = state.speed + '%';
+  setSpeed(state.speed);
   $('clearAfter').checked = state.clearAfter;
 
   $('speakBtn').onclick = () => speak($('text').value, true);
@@ -417,7 +426,11 @@ function init() {
   $('voiceBtn').onclick = openSettings;
   $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) $('settings').close(); });
   $('testBtn').onclick = () => speak('Hello, this is my voice. How does it sound?', false);
-  $('speed').oninput = () => { state.speed = +$('speed').value; $('speedLabel').textContent = state.speed + '%'; store.set('speed', state.speed); };
+  $('speed').oninput = () => setSpeed($('speed').value);
+  $('slowerBtn').onclick = () => setSpeed(state.speed - 1);
+  $('fasterBtn').onclick = () => setSpeed(state.speed + 1);
+  $('speedNum').onchange = () => setSpeed($('speedNum').value);
+  $('speedNum').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); setSpeed($('speedNum').value); $('speedNum').blur(); } });
   $('smallerBtn').onclick = () => { state.fs = Math.max(16, state.fs - 2); applyFs(); };
   $('biggerBtn').onclick = () => { state.fs = Math.min(40, state.fs + 2); applyFs(); };
   $('clearAfter').onchange = () => { state.clearAfter = $('clearAfter').checked; store.set('clearAfter', state.clearAfter); };

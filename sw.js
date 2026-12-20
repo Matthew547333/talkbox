@@ -1,6 +1,6 @@
 // TalkBox service worker: keeps the app itself on the phone so it opens offline.
 // Voices are stored separately (cache "talkbox-voices") by the app.
-const APP_CACHE = 'talkbox-app-v1.0.0';
+const APP_CACHE = 'talkbox-app-v1.1.0';
 const FILES = [
   './', 'index.html', 'style.css', 'app.js', 'worker.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',

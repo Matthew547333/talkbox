@@ -67,8 +67,14 @@
     <div id="voiceList" class="voice-list"></div>
     <button type="button" id="testBtn">Test voice</button>
 
-    <h3>Speed <span id="speedLabel">100%</span></h3>
-    <input type="range" id="speed" min="50" max="150" step="5" value="100">
+    <h3>Speed</h3>
+    <div class="speed-row">
+      <button type="button" id="slowerBtn" aria-label="Slower by 1">−</button>
+      <label class="speed-num"><input type="number" id="speedNum" min="50" max="150" step="1" inputmode="numeric" value="100" aria-label="Speed percent">%</label>
+      <button type="button" id="fasterBtn" aria-label="Faster by 1">+</button>
+    </div>
+    <input type="range" id="speed" min="50" max="150" step="1" value="100" aria-label="Speed slider">
+    <p class="muted small-gap">100% is normal. Type a number from 50 to 150, or tap − / + to change it by 1.</p>
 
     <h3>Text size</h3>
     <div class="row">

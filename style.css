@@ -40,6 +40,7 @@ textarea:focus { outline: none; border-color: var(--blue); }
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); font-weight: 600; }
 
 .phrases { display: flex; flex-wrap: wrap; gap: 8px; }
+.phrase { max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: normal; height: auto; line-height: 1.25; }
 .phrase { position: relative; background: var(--blue-soft); color: var(--ink); border: 0; border-radius: 12px;
   padding: 14px 16px; font-size: calc(var(--fs) * .85); text-align: left; min-height: 56px; }
 .phrase:active { filter: brightness(.92); }
@@ -73,6 +74,11 @@ dialog::backdrop { background: rgba(0,0,0,.45); }
 .voice .sub { display: block; color: var(--muted); font-size: 13px; }
 .voice .act { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 8px 10px; font-size: 14px; }
 input[type=range] { width: 100%; height: 36px; }
+.speed-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px; align-items: center; }
+.speed-row button { min-height: 56px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 26px; }
+.speed-num { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 22px; }
+.speed-num input { width: 96px; font: inherit; font-size: 24px; text-align: center; padding: 10px 6px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+.small-gap { margin-top: 4px; }
 .check { display: flex; gap: 10px; align-items: center; margin-top: 18px; font-size: 16px; }
 .check input { width: 24px; height: 24px; }
 #testBtn, #addVoiceBtn { width: 100%; }
